@@ -1,14 +1,14 @@
 /*TRIGGER NO MAS DE 5 ARTICULOS EN UNA RESERVA*/
 DELIMITER //
 
-CREATE TRIGGER no_mas_de_5_articulos BEFORE INSERT ON reservasArticulo
+CREATE or replace TRIGGER no_mas_de_5_articulos BEFORE INSERT ON reservasArticulo
 FOR EACH ROW
 BEGIN
     DECLARE numarticulos INT;
     
     SELECT COUNT(*) INTO numarticulos
     FROM reservasArticulo
-    WHERE reservas.id=NEW.reservaId;
+    WHERE reservasArticulo.reservaId=NEW.reservaId;
     
     IF numarticulos>=5 THEN 
     	 SIGNAL SQLSTATE '45000'
