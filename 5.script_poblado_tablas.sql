@@ -24,9 +24,9 @@ INSERT INTO Reservas (fecha,horaInicio,horaFin,fechaPago,socioId) VALUES
 ('2026-11-03','14:00:00','15:00:00','2026-11-02',1),
 ('2026-11-05','14:00:00','15:00:00',NULL,2);
 -- Pistas
-INSERT INTO Pistas (numero, precioHora, superficie, esCubierta) VALUES
-(1, 12.00, 'Cesped', FALSE),
-(2, 15.00, 'Cristal', TRUE);
+INSERT INTO Pistas (precioHora, superficie, esCubierta) VALUES
+(12.00, 'Cesped', FALSE),
+(15.00, 'Cristal', TRUE);
 
 -- Articulos
 INSERT INTO Articulos (nombre, precio) VALUES
@@ -37,15 +37,15 @@ INSERT INTO Articulos (nombre, precio) VALUES
 -- Mantenimientos (no coinciden con las fechas de las reservas)
 INSERT INTO Mantenimientos (fechaInicio, fechaFin, descripcion, estado, pistaId) VALUES
 ('2026-09-01', '2026-09-03', 'Cambio de red', 'Finalizado', 1),
-('2026-12-01', NULL, 'Reparar iluminacion', 'Pendiente', 2);
+('2026-12-01', '2026-12-03', 'Reparar iluminacion', 'Pendiente', 2);
 
 -- Pistas de cada reserva
-INSERT INTO ReservasPistas (reservaId, pistaId, precio) VALUES
+INSERT INTO ReservasPista (reservaId, pistaId, precio) VALUES
 (1, 1, 12.00),
 (2, 2, 15.00);
 
 -- Articulos de cada reserva
-INSERT INTO ReservasArticulos (reservaId, articuloId, cantidad, precio) VALUES
+INSERT INTO ReservasArticulo (reservaId, articuloId, cantidad, precio) VALUES
 (1, 1, 2, 3.00),
 (1, 2, 1, 5.00),
 (2, 3, 2, 1.50);
