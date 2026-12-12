@@ -371,19 +371,19 @@ R.N.F.08. Persistencia/Copias de seguridad: Como Administrador **quiero** que se
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
-### 6. Matriz de trazabilidad
 
-| Requisitos / Elementos del Modelo | Usuario | Socio | Administrador | Pista | Reserva | Articulo | Mantenimiento | ReservaPista | ReservaArticulo | realiza | incluye | contiene | requiere | {completa, disjunta} | {RN.01} | {RN.02} | {RN.03} | {RN.04} | {RN.Deuda >500€} |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R.I.01 (Info Usuarios)** | X | X | X | | | | | | | | | | | X | | | | | |
-| **R.I.02 (Info Pistas)** | | | | X | | | | | | | | | | | | | | | |
-| **R.I.03 (Historial Socio)** | | X | | | X | X | | X | X | X | X | X | | | | | | | |
-| **R.I.04 (Parrilla Diaria)** | | | X | X | X | | X | X | | | X | | X | | | | | | |
-| **R.N.01 (Exclusividad Pista)** | | | | X | X | | | X | | | X | | | | X | | | | |
-| **R.N.02 (Límite 2 Reservas)** | | X | | | X | | | | | X | | | | | | X | | | |
-| **R.N.03 (Antelación 12h)** | | | | | X | | | | | | | | | | | | X | | |
-| **R.N.04 (Bloqueo Manten.)** | | | | X | X | | X | X | | | X | | X | | | | | X | |
-| **R.N.Deuda (Límite Deuda >500€)** | | X | | | X | | | | | X | | | | | | | | | X |
+| Requisitos / Elementos del Modelo | Usuario | Socio | Administrador | Pista | Reserva | Articulo | Mantenimiento | ReservaPista | ReservaArticulo | realiza | incluye | contiene | requiere | {completa, disjunta} | {RN.01} | {RN.02} | {RN.03} | {RN.04} | {RN.05} | {RN.Deuda >500€} |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **R.I.01 (Info Usuarios)** | X | X | X | | | | | | | | | | | X | | | | | | |
+| **R.I.02 (Info Pistas)** | | | | X | | | | | | | | | | | | | | | | |
+| **R.I.03 (Historial Socio)** | | X | | | X | X | | X | X | X | X | X | | | | | | | | |
+| **R.I.04 (Parrilla Diaria)** | | | X | X | X | | X | X | | | X | | X | | | | | | | |
+| **R.N.01 (Exclusividad Pista)** | | | | X | X | | | X | | | X | | | | X | | | | | |
+| **R.N.02 (Límite 2 Reservas)** | | X | | | X | | | | | X | | | | | | X | | | | |
+| **R.N.03 (Antelación 12h)** | | | | | X | | | | | | | | | | | | X | | | |
+| **R.N.04 (Bloqueo Manten.)** | | | | X | X | | X | X | | | X | | X | | | | | X | | |
+| **R.N.05 (Antelación 14d)** | | | | | X | | | | | | | | | | | | | | X | |
+| **R.N.Deuda (Límite Deuda >500€)** | | X | | | X | | | | | X | | | | | | | | | | X |
 
 
 -- fin entregable 2 --
@@ -450,30 +450,33 @@ Para trasladar al modelo relacional la generalización entre la superclase abstr
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
+
 * Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
 * Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
 
-| Elementos SQL / Restricciones MC | `{completa, disjunta}` | `RN.01` (Exclusividad pista) | `RN.02` (Máx. 2 reservas) | `RN.03` (Antelación 12h) | `RN.04` (Bloqueo manten.) | `RN.Deuda` (Máx. 500€) | Mult. `0..5` artículos | `AK`, dominios y oblig. (`1`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`usuarios`** | X | | | | | | | X |
-| **`socios`** | X | | X | | | X | | X |
-| **`administradores`** | X | | | | | | | X |
-| **`pistas`** | | X | | | X | | | X |
-| **`articulos`** | | | | | | | X | X |
-| **`reservas`** | | X | X | X | X | X | X | X |
-| **`reservasPista`** | | X | | | X | X | | X |
-| **`ReservasArticulo`** | | | | | | X | X | X |
-| **`mantenimientos`** | | | | | X | | | X |
-| **`solapeDePista`** | | X | | | | | | |
-| **`no2ReservasSimultaneas`** | | | X | | | | | |
-| **`noCancelar12HorasAntes`** | | | | X | | | | |
-| **`estaEnMantenimiento`** | | | | | X | | | |
-| **`noMasDe5Articulos`** | | | | | | | X | |
-| **`tDeudaMaxima`** | | | | | | X | | |
-| **`tSocioDisjunto`** | X | | | | | | | |
-| **`tAdministradorDisjunto`** | X | | | | | | | |
-| **`CONST: PK / FK` (`CREATE TABLE`)** | X | | | | | | | X |
-| **`CONST: UNIQUE` (`CREATE TABLE`)** | X | | | | | | | X |
-| **`CONST: CHECK / NOT NULL` (`CREATE TABLE`)** | | | | | | | | X |
+| Elementos SQL / Restricciones MC | `{completa, disjunta}` | `RN.01` (Exclusividad pista) | `RN.02` (Máx. 2 reservas) | `RN.03` (Antelación 12h) | `RN.04` (Bloqueo manten.) | `RN.05` (Antelación 14d) | `RN.Deuda` (Máx. 500€) | Mult. `0..5` artículos | `AK`, dominios y oblig. (`1`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`usuarios`** | X | | | | | | | | X |
+| **`socios`** | X | | X | | | | X | | X |
+| **`administradores`** | X | | | | | | | | X |
+| **`pistas`** | | X | | | X | | | | X |
+| **`articulos`** | | | | | | | | X | X |
+| **`reservas`** | | X | X | X | X | X | X | X | X |
+| **`reservasPista`** | | X | | | X | | X | | X |
+| **`ReservasArticulo`** | | | | | | | X | X | X |
+| **`mantenimientos`** | | | | | X | | | | X |
+| **`solapeDePista`** | | X | | | | | | | |
+| **`no2ReservasSimultaneas`** | | | X | | | | | | |
+| **`noCancelar12HorasAntes`** | | | | X | | | | | |
+| **`estaEnMantenimiento`** | | | | | X | | | | |
+| **`antelacionReserva14Dias`** | | | | | | X | | | |
+| **`noMasDe5Articulos`** | | | | | | | | X | |
+| **`tDeudaMaxima`** | | | | | | | X | | |
+| **`tSocioDisjunto`** | X | | | | | | | | |
+| **`tAdministradorDisjunto`** | X | | | | | | | | |
+| **`CONST: PK / FK` (`CREATE TABLE`)** | X | | | | | | | | X |
+| **`CONST: UNIQUE` (`CREATE TABLE`)** | X | | | | | | | | X |
+| **`CONST: CHECK / NOT NULL` (`CREATE TABLE`)** | | | | | | | | | X |
+
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE). -- fin entregable 3 --
