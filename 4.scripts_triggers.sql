@@ -18,6 +18,22 @@ BEGIN
 END //
 
 DELIMITER ;
+/*TRIGGER RN.01 EXCLUSIVIDAD DE RESERVA POR PISTA*/
+DELIMITER //
+    
+CREATE OR REPLACE TRIGGER solapeDePista
+BEFORE INSERT ON reservasPista FOR EACH ROW
+BEGIN
+  IF EXISTS (SELECT * FROM reservas n
+      JOIN reservasPista rp ON rp.pistaId = NEW.pistaId
+      JOIN reservas r ON r.id = rp.reservaId
+      WHERE n.id = NEW.reservaId AND r.fecha = n.fecha
+        AND r.horaInicio < n.horaFin AND n.horaInicio < r.horaFin) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La pista ya está reservada';
+  END IF;
+END //
+
+DELIMITER ;
 
 /*TRIGGER RN.03 NO SE PUEDA CANCELAR LA RESERVA 12 HORAS ANTES*/
 
