@@ -436,29 +436,18 @@ mantenimientos(id, pistaId, codigoParte, fechaInicio, fechaFin, descripcion, est
   AK(codigoParte)
   FK(pistaId)/pistas
 
-### 7.1.  Justificación de la estrategia de transformación de jerarquías
+### 7.1. Justificación de la estrategia de transformación de jerarquías
 
 Para trasladar al modelo relacional la generalización entre la superclase abstracta `Usuario` y sus subclases `Socio` y `Administrador` (definida con restricción `{completa, disjunta}`), se han evaluado las tres estrategias estándar de transformación:
 
-1. **Una única tabla para toda la jerarquía (descartada):** Consistiría en agrupar todos los atributos en una sola tabla `usuarios`. Se descarta porque obligaría a admitir valores nulos (`NULL`) en los campos propios de los socios (`numeroSocio`, `fechaAlta`) cuando se registre un administrador, además de impedir que las claves ajenas de `reservas` apunten exclusivamente a los socios sin disparadores adicionales.
-2. **Una tabla solo por cada subclase concreta (descartada):** Consistiría en crear únicamente `socios` y `administradores` replicando los atributos comunes (`dni`, `nombre`, `email`, `telefono`). Aunque es viable al tratarse de una jerarquía `{completa}`, se descarta porque introduce redundancia estructural y dificulta controlar mediante clave alternativa (`UNIQUE`) que no existan un socio y un administrador con el mismo `dni` o `email`.
-3. **Una tabla por cada clase de la jerarquía (opción elegida):** Se crea una tabla padre `usuarios` con la clave primaria (`id`) y los atributos comunes, y dos tablas hijas (`socios` y `administradores`) cuya clave primaria (`usuarioId`) actúa a su vez como clave ajena (`FK`) referenciando a `usuarios(id)`. Aunque esta alternativa requiere realizar operaciones `JOIN` entre `usuarios` y `socios` para consultar los datos completos de un cliente, se elige porque evita valores nulos innecesarios, mantiene la unicidad global de `dni` y `email` en `usuarios`, permite que `reservas` referencie directamente a `socios(usuarioId)` y deja la tabla `administradores` preparada para futuras ampliaciones del perfil de gestión.
+1. **Una única tabla para toda la jerarquía (descartada):** Consistiría en agrupar todos los atributos en una sola tabla `usuarios`. Se descarta porque obligaría a admitir valores nulos (`NULL`) en los campos propios de los socios (`fechaAlta`) cuando se registre un administrador, además de impedir que la clave ajena `socioId` de `reservas` apunte exclusivamente a los socios sin disparadores adicionales.
+2. **Una tabla solo por cada subclase concreta (descartada):** Consistiría en crear únicamente `socios` y `administradores` replicando los atributos comunes (`dni`, `nombre`, `telefono`). Aunque es viable al tratarse de una jerarquía `{completa}`, se descarta porque introduce redundancia estructural y dificulta controlar mediante clave alternativa (`UNIQUE`) que no existan un socio y un administrador con el mismo `dni`.
+3. **Una tabla por cada clase de la jerarquía (opción elegida):** Se crea una tabla padre `usuarios` con la clave primaria (`id`) y los atributos comunes (`dni`, `nombre`, `telefono`), y dos tablas hijas (`socios` y `administradores`) con su propio identificador (`id`) y una clave ajena `usuarioId` con restricción `UNIQUE` referenciando a `usuarios(id)`. Aunque esta alternativa requiere realizar operaciones `JOIN` entre `usuarios` y `socios` para consultar los datos completos de un cliente, se elige porque evita valores nulos innecesarios, mantiene la unicidad global de `dni` en `usuarios`, permite que `reservas` referencie directamente a `socios(id)` y deja la tabla `administradores` preparada para futuras ampliaciones del perfil de gestión.
 
 **Control de las restricciones `{disjunta}` y `{completa}` en MariaDB:**
 * **Disjunta (`{disjunta}`):** Dado que SQL no permite restringir de forma declarativa la exclusión mutua entre dos tablas hijas, se implementa mediante los disparadores `tSocioDisjunto` y `tAdministradorDisjunto`, que impiden que un mismo `usuarioId` exista simultáneamente en `socios` y `administradores`.
 * **Completa (`{completa}`):** Se controla encapsulando el alta de usuarios en procedimientos almacenados transaccionales (`pRegistrarSocio`), de modo que toda inserción en `usuarios` vaya acompañada en la misma transacción de su correspondiente alta en una subclase, evitando registros huérfanos sin rol asignado.
 
-
-
-### 8. Matriz de trazabilidad MC/SQL (opcional):
-
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
-### 8. Matriz de trazabilidad MC/SQL (opcional):
-
-* Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-* Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
 * Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
@@ -468,28 +457,23 @@ Para trasladar al modelo relacional la generalización entre la superclase abstr
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`usuarios`** | X | | | | | | | X |
 | **`socios`** | X | | X | | | X | | X |
-| **`administradores`** | X | | | | | | | |
+| **`administradores`** | X | | | | | | | X |
 | **`pistas`** | | X | | | X | | | X |
 | **`articulos`** | | | | | | | X | X |
 | **`reservas`** | | X | X | X | X | X | X | X |
 | **`reservasPista`** | | X | | | X | X | | X |
 | **`ReservasArticulo`** | | | | | | X | X | X |
 | **`mantenimientos`** | | | | | X | | | X |
-| **`tNuevaReserva`** | | | X | | | X | | |
-| **`tPistaDisponible`** | | X | | | X | | | |
-| **`tMaxArticulos`** | | | | | | | X | |
-| **`tCancelacion`** | | | | X | | | | |
+| **`solapeDePista`** | | X | | | | | | |
+| **`no2ReservasSimultaneas`** | | | X | | | | | |
+| **`noCancelar12HorasAntes`** | | | | X | | | | |
+| **`estaEnMantenimiento`** | | | | | X | | | |
+| **`noMasDe5Articulos`** | | | | | | | X | |
+| **`tDeudaMaxima`** | | | | | | X | | |
 | **`tSocioDisjunto`** | X | | | | | | | |
 | **`tAdministradorDisjunto`** | X | | | | | | | |
 | **`CONST: PK / FK` (`CREATE TABLE`)** | X | | | | | | | X |
-| **`CONST: UNIQUE` (`CREATE TABLE`)** | | | | | | | | X |
-| **`CONST: CHECK / ENUM / NOT NULL` (`CREATE TABLE`)** | | | | | | | | X |
+| **`CONST: UNIQUE` (`CREATE TABLE`)** | X | | | | | | | X |
+| **`CONST: CHECK / NOT NULL` (`CREATE TABLE`)** | | | | | | | | X |
 
-
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
--- fin entregable 3 --
-
-## Referencias
-
-
+Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE). -- fin entregable 3 --
