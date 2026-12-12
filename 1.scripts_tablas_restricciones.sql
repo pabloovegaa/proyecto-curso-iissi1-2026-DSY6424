@@ -1,5 +1,5 @@
 DROP TABLE IF EXISTS mantenimientos;
-DROP TABLE IF EXISTS reservaspista;
+DROP TABLE IF EXISTS reservasPista;
 DROP TABLE IF EXISTS pistas;
 DROP TABLE if EXISTS ReservasArticulo;
 DROP TABLE if EXISTS articulos;
@@ -44,13 +44,13 @@ FOREIGN KEY (socioId) REFERENCES socios(id)
 CREATE TABLE articulos(
 id INT PRIMARY KEY AUTO_INCREMENT,
 nombre VARCHAR(64),
-precio DOUBLE(10,2)
+precio DECIMAL(10,2)
 );
 
 CREATE TABLE ReservasArticulo(
 id INT PRIMARY KEY AUTO_INCREMENT,
 cantidad INT NOT NULL,
-precio INT NOT NULL,
+precio DECIMAL(10,2) NOT NULL,
 reservaId INT NOT NULL,
 articuloId INT NOT NULL,
 FOREIGN KEY (reservaId) REFERENCES reservas(id)
@@ -68,7 +68,7 @@ esCubierta BOOLEAN NOT NULL DEFAULT FALSE
 );
 CREATE TABLE reservasPista(
 id INT PRIMARY KEY AUTO_INCREMENT,
-precio INT NOT NULL,
+precio DECIMAL(10,2) NOT NULL,
 reservaId INT NOT NULL,
 pistaId INT NOT NULL,
 FOREIGN KEY (reservaId) REFERENCES reservas(id)
@@ -81,7 +81,7 @@ FOREIGN KEY (pistaId) REFERENCES pistas(id)
 CREATE TABLE mantenimientos(
 id INT PRIMARY KEY AUTO_INCREMENT,
 fechaInicio DATE NOT NULL,
-fechaFin DATE NOT NULL CHECK (fechaFin >
+fechaFin DATE CHECK (fechaFin >
 fechaInicio OR fechaFin IS NULL),
 descripcion TEXT NOT NULL,
 estado VARCHAR(64) NOT NULL,
