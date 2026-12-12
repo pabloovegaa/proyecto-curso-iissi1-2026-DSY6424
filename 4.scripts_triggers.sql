@@ -35,6 +35,29 @@ END //
 
 DELIMITER ;
 
+/*TRIGGER RN.02 LIMITE DE RESERVAS POR SOCIO*/
+
+DELIMITER //
+
+CREATE or replace TRIGGER no2ReservasSimultaneas BEFORE INSERT ON reservas
+FOR EACH ROW
+BEGIN
+    DECLARE numeroReservasActuales INT;
+    
+    SELECT COUNT(*) INTO numeroReservasActuales
+    FROM reservas
+    WHERE reservas.socioId=NEW.socioId AND TIMESTAMP(reservas.fecha,reservas.horaFin)>NOW();
+    
+    
+    IF numeroReservasActuales>=2 THEN
+    	 SIGNAL SQLSTATE '45000'
+    	 SET MESSAGE_TEXT = 'No se pueden tener mas de 2 reservas a la vez';
+    END IF;
+    
+END //
+
+DELIMITER ;
+
 /*TRIGGER RN.03 NO SE PUEDA CANCELAR LA RESERVA 12 HORAS ANTES*/
 
 DELIMITER //
