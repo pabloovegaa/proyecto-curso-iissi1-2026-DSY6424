@@ -390,11 +390,55 @@ R.N.F.08. Persistencia/Copias de seguridad: Como Administrador **quiero** que se
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+usuarios(id, dni, nombre, email, telefono)
+  PK(id)
+  AK(dni)
+  AK(email)
+
+socios(id, usuarioId, numeroSocio, fechaAlta)
+  PK(id)
+  AK(usuarioId)
+  AK(numeroSocio)
+  FK(usuarioId)/usuarios
+
+administradores(id, usuarioId, codigoEmpleado)
+  PK(id)
+  AK(usuarioId)
+  AK(codigoEmpleado)
+  FK(usuarioId)/usuarios
+
+reservas(id, socioId, codigoReserva, fecha, horaInicio, horaFin, estado, fechaPago)
+  PK(id)
+  AK(codigoReserva)
+  FK(socioId)/socios
+
+pistas(id, numero, precioHora, superficie, esCubierta)
+  PK(id)
+  AK(numero)
+
+articulos(id, nombre, precio)
+  PK(id)
+
+reservasPista(id, reservaId, pistaId, precio)
+  PK(id)
+  AK(reservaId, pistaId)
+  FK(reservaId)/reservas
+  FK(pistaId)/pistas
+
+ReservasArticulo(id, reservaId, articuloId, cantidad, precio)
+  PK(id)
+  AK(reservaId, articuloId)
+  FK(reservaId)/reservas
+  FK(articuloId)/articulos
+
+mantenimientos(id, pistaId, codigoParte, fechaInicio, fechaFin, descripcion, estado)
+  PK(id)
+  AK(codigoParte)
+  FK(pistaId)/pistas
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
