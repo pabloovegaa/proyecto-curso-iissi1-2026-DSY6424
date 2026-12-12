@@ -455,20 +455,37 @@ Para trasladar al modelo relacional la generalización entre la superclase abstr
 - Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
 - Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+### 8. Matriz de trazabilidad MC/SQL (opcional):
+
+* Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
+* Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+### 8. Matriz de trazabilidad MC/SQL (opcional):
+
+* Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
+* Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+
+| Elementos SQL / Restricciones MC | `{completa, disjunta}` | `RN.01` (Exclusividad pista) | `RN.02` (Máx. 2 reservas) | `RN.03` (Antelación 12h) | `RN.04` (Bloqueo manten.) | `RN.Deuda` (Máx. 500€) | Mult. `0..5` artículos | `AK`, dominios y oblig. (`1`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`usuarios`** | X | | | | | | | X |
+| **`socios`** | X | | X | | | X | | X |
+| **`administradores`** | X | | | | | | | |
+| **`pistas`** | | X | | | X | | | X |
+| **`articulos`** | | | | | | | X | X |
+| **`reservas`** | | X | X | X | X | X | X | X |
+| **`reservasPista`** | | X | | | X | X | | X |
+| **`ReservasArticulo`** | | | | | | X | X | X |
+| **`mantenimientos`** | | | | | X | | | X |
+| **`tNuevaReserva`** | | | X | | | X | | |
+| **`tPistaDisponible`** | | X | | | X | | | |
+| **`tMaxArticulos`** | | | | | | | X | |
+| **`tCancelacion`** | | | | X | | | | |
+| **`tSocioDisjunto`** | X | | | | | | | |
+| **`tAdministradorDisjunto`** | X | | | | | | | |
+| **`CONST: PK / FK` (`CREATE TABLE`)** | X | | | | | | | X |
+| **`CONST: UNIQUE` (`CREATE TABLE`)** | | | | | | | | X |
+| **`CONST: CHECK / ENUM / NOT NULL` (`CREATE TABLE`)** | | | | | | | | X |
+
+
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
