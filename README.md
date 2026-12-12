@@ -437,7 +437,6 @@ mantenimientos(id, pistaId, codigoParte, fechaInicio, fechaFin, descripcion, est
   FK(pistaId)/pistas
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
-### 7.1. Justificación de la estrategia de transformación de jerarquías
 
 Para trasladar al modelo relacional la generalización entre la superclase abstracta `Usuario` y sus subclases `Socio` y `Administrador` (definida con restricción `{completa, disjunta}`), se han evaluado las tres estrategias estándar de transformación:
 
