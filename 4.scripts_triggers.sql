@@ -36,8 +36,21 @@ END //
 
 DELIMITER ;
 
+/*TRIGGER RN.04 INCOMPATIBILIDAD POR MANTENIMIENTO*/
+DELIMITER ;
 
+CREATE OR REPLACE TRIGGER estaEnMantenimiento
+BEFORE INSERT ON reservasPista FOR EACH ROW
+BEGIN
+  IF EXISTS (SELECT * FROM reservas 
+      JOIN mantenimientos ON mantenimientos.pistaId = NEW.pistaId
+      WHERE reservas.id = NEW.reservaId AND reservas.fecha >= mantenimientos.fechaInicio
+        AND (mantenimientos.fechaFin IS NULL OR reservas.fecha <= mantenimientos.fechaFin)) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La pista está en mantenimiento';
+  END IF;
+END //
 
+DELIMITER ;
 /*TRIGGER RN.05 ANTELACION MAXIMA DE RESERVA DE 14 DIAS*/
 
 DELIMITER //
