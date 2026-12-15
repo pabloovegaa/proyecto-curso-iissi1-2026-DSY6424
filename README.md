@@ -48,9 +48,6 @@ RG.04 Sistema de mantenimientos.
 
 Como administrador **quiero** gestionar los mantenimientos de las pistas. 
 
-RG.05 Sistema de taquillas. 
-
-Como administrador **quiero** gestionar las taquillas del club y su asignación a los socios.
 
 ### 3.2. Usuarios del sistema
 
